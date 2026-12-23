@@ -1,1 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shake Station 107</title>
+<meta name="claude:search" content="Ordering page for Shake Station 107, a home milkshake brand. Browse six shakes, add them to a cart and send the order on WhatsApp. A dark chocolate design with an animated 3D cup and floating ingredients.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1D100D;--choc:#32150F;--cream:#FFF1D6;--caramel:#C98542;--gold:#E5B46B;--ink:#1D100D;--glass:rgba(255,241,214,.08);--line:rgba(255,241,214,.18);--wa:#25D366;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--cream);font:400 16px/1.6 Figtree,system-ui,sans-serif;transition:background-color 1s;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(2.2rem,7vw,4.5rem);margin-bottom:12px}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .8s}
+main,footer{position:relative}
+section{padding:80px max(20px,calc((100% - 1100px)/2))}
+a{color:inherit;text-decoration:none}
+button,.btn,input{font:700 1rem Figtree,system-ui,sans-serif;border-radius:40px;min-height:46px;padding:11px 22px;border:1px solid var(--line);background:var(--glass);color:var(--cream)}
+button,.btn{cursor:pointer;display:inline-block;text-align:center}
+.gold{background:var(--gold);color:var(--ink);border:0}
+.gold:hover{box-shadow:0 0 28px var(--caramel)}
+nav{position:fixed;z-index:5;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:18px;align-items:center;padding:8px 10px 8px 20px;border-radius:50px;transition:.4s}
+nav.on{background:rgba(29,16,13,.82);backdrop-filter:blur(14px)}
+nav b{margin-right:auto;font-family:'Bricolage Grotesque',sans-serif}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(3rem,9vw,7rem);max-width:8em}
+h1 span{display:block;animation:up .9s both}
+h1 span+span{animation-delay:.15s}h1 span+span+span{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(.5em)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:32px}
+.card{background:radial-gradient(circle at var(--x,50%) var(--y,0%),rgba(255,241,214,.18),transparent 55%),linear-gradient(160deg,var(--c),#1D100Dee);border:1px solid var(--line);border-radius:28px;padding:16px;transition:transform .25s;scroll-margin:100px}
+.card:active{transform:scale(.98)}
+.card.pick{outline:3px solid var(--gold)}
+.photo{aspect-ratio:4/3;border-radius:18px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,var(--c),#1D100D);overflow:hidden;font-size:.9rem}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.4s}.card:hover img{transform:scale(1.07)}
+.card h3{font-size:1.5rem;margin:16px 0 6px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.price strong{font-size:1.5rem}
+.universe{min-height:110vh;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.moods .sel{background:var(--cream);color:var(--ink)}
+#rec{padding:24px;border-radius:24px;background:var(--choc);max-width:480px}
+footer{padding:48px 20px 160px;background:#130A08;text-align:center}
+footer a{margin:0 10px;line-height:2.4}
+aside{position:fixed;z-index:20;top:0;bottom:0;right:0;width:min(420px,100%);background:var(--choc);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(96px + env(safe-area-inset-bottom,0px));overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:.4s}
+aside.open{transform:none;visibility:visible;box-shadow:-20px 0 60px #000a}
+.line{display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.line span{flex:1;min-width:180px}
+.line button{min-height:38px;padding:4px 14px}
+input{width:100%;margin-top:10px;font-weight:400}
+#err{color:var(--gold);min-height:1.6em}
+.full{width:100%;margin-top:8px}
+.fab{position:fixed;z-index:25;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;animation:pulse 2.4s infinite}
+.fab:hover::before{content:"Chat with us";position:absolute;right:72px;background:#000c;padding:4px 12px;border-radius:8px;white-space:nowrap}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36688}100%{box-shadow:0 0 0 18px #25d36600}}
+#bar{display:none;position:fixed;z-index:9;left:14px;right:90px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;z-index:30;left:50%;top:90px;transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:10px 20px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+#toast.show{opacity:1}
+@media(max-width:700px){nav .l{display:none}#bar{display:block}.hero{justify-content:flex-end;padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><b>SHAKE STATION 107</b><a class="l" href="#home">Home</a><a class="l" href="#shakes">Our Shakes</a><a class="l" href="#story">Our Story</a><a class="l" href="#contact">Contact</a><button data-open aria-label="Open cart">🛒 <span id="count">0</span></button><a class="btn gold l" href="#shakes">Order Now</a></nav>
+<main>
+<section class="hero" id="home" data-bg="#1D100D">
+<h1><span>ENTER THE</span><span>WORLD OF</span><span>SHAKES.</span></h1>
+<p>Freshly blended happiness, delivered straight to your doorstep.</p>
+<div class="row"><a class="btn gold" href="#shakes">Explore the shakes</a><button data-open>Order now</button></div>
+<p style="margin-top:24px;opacity:.7">Scroll to explore ↓</p>
+</section>
+<section id="shakes" data-bg="#32150F"><h2>FIND YOUR PERFECT SHAKE.</h2><p>Six freshly blended favourites. One irresistible experience.</p><div class="grid" id="grid"></div></section>
+<section class="universe" data-bg="#130A08"><h2>NOT JUST A SHAKE.<br>AN EXPERIENCE.</h2><p>Chocolate, cookies, coffee, banana and nuts, all in orbit.</p></section>
+<section id="mood" data-bg="#4A2A16"><h2>WHAT’S YOUR SHAKE MOOD?</h2><div class="moods" id="moods"></div><div id="rec" aria-live="polite">Pick a mood and we’ll match your shake.</div></section>
+<section id="story" data-bg="#5A3A1E"><h2>MADE FRESH.<br>SERVED WITH LOVE.</h2><p style="max-width:60ch">At Shake Station 107, we believe every sip should be worth remembering. Our shakes are freshly prepared with carefully selected ingredients and delivered right to your doorstep.</p></section>
+<section id="contact" data-bg="#32150F"><h2>DELIVERING TO SRIRAM EAST 107</h2><p>Fresh shakes, prepared on order and delivered to your doorstep.<br>Please share your flat number during checkout.</p><p style="margin-top:16px">Time in Bangalore: <b id="clock"></b></p></section>
+</main>
+<footer><h3>SHAKE STATION 107</h3><p>Enter the World of Shakes.</p><p><a href="#home">Home</a><a href="#shakes">Our Shakes</a><a href="#story">About Us</a><a class="chat">WhatsApp</a><a class="chat">Order Support</a></p><p>Sriram East 107, Bangalore, Karnataka<br>Orders are confirmed through WhatsApp.</p></footer>
+<aside id="cart" aria-label="Your cart">
+<div class="price"><h3>Your cart</h3><button id="close">Close</button></div>
+<div id="items"></div>
+<p class="price"><span id="qty"></span><strong id="total"></strong></p>
+<input id="name" placeholder="Your name" aria-label="Your name" autocomplete="name">
+<input id="flat" placeholder="Flat number" aria-label="Flat number">
+<p id="err" role="alert"></p>
+<a class="btn gold full" id="buy" target="_blank" rel="noopener noreferrer">BUY NOW ON WHATSAPP</a>
+<p style="font-size:.85rem;margin:8px 0">Press Send in WhatsApp. Your order is placed once we confirm it there.</p>
+<button class="full" id="clear">Order confirmed? Clear cart</button>
+<button class="full" id="cont">Continue shopping</button>
+</aside>
+<button id="bar" class="gold" data-open>View cart</button>
+<a class="fab chat" aria-label="Chat with us on WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5z"/><path d="M9 8c-1 3 4 8 7 7l.5-1.5-2.5-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2z" fill="#fff" stroke="none"/></svg></a>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const NUMBER='918826375136'; // +91 8826375136
+// To add a photo: set img to an image file path or data URI
+const P=[
+{id:'choc',name:'Classic Chocolate Shake',price:79,c:'#6B3420',img:'',mood:'Chocolate Lover',d:'Rich chocolate, chilled milk and creamy goodness in every sip.'},
+{id:'coffee',name:'Classic Cold Coffee',price:69,c:'#8A6240',img:'',mood:'Coffee Addict',d:'Smooth, refreshing coffee blended to perfection.'},
+{id:'oreo',name:'Oreo Shake',price:89,c:'#45414A',img:'',mood:'Cookie Monster',d:'Crunchy Oreo goodness meets rich, creamy indulgence.'},
+{id:'banana',name:'Banana Shake',price:69,c:'#8C7223',img:'',mood:'Fruity Mood',d:'Naturally delicious banana blended into a smooth, creamy shake.'},
+{id:'kitkat',name:'KitKat Shake',price:99,c:'#8E1F1B',img:'',mood:'Chocolate Crunch',d:'Chocolate, crispy wafer and creamy indulgence together.'},
+{id:'nuts',name:'Special Dry Fruit Shake',price:109,c:'#59712F',img:'',mood:'Nutty & Rich',d:'A luxurious blend of almonds, cashews, pistachios and creamy milk.'}];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let cart={};
+try{const s=JSON.parse(localStorage.getItem('ss107'))||{};P.forEach(p=>{if(Number.isInteger(s[p.id])&&s[p.id]>0)cart[p.id]=s[p.id]})}catch(e){}
+const lines=()=>P.filter(p=>cart[p.id]).map(p=>({...p,q:cart[p.id],sub:p.price*cart[p.id]}));
+function render(){
+const L=lines(),n=L.reduce((a,l)=>a+l.q,0),t=L.reduce((a,l)=>a+l.sub,0);
+$('#count').textContent=n;
+$('#items').innerHTML=L.map(l=>`<div class="line">${l.img?`<img src="${l.img}" alt="" width="48" height="48">`:`<i style="width:40px;height:40px;border-radius:10px;background:${l.c}"></i>`}<span><b>${l.name}</b><br>₹${l.price} × ${l.q} = ₹${l.sub}</span><button data-id="${l.id}" data-n="-1" aria-label="Decrease">−</button><b>${l.q}</b><button data-id="${l.id}" data-n="1" aria-label="Increase">+</button><button data-id="${l.id}" data-n="0">Remove</button></div>`).join('')||'<p style="text-align:center;padding:40px 0;font-size:1.1rem">🥤<br>Your cup is empty. Pick a shake to fill it.</p>';
+$('#qty').textContent=`Total items: ${n}`;$('#total').textContent=`₹${t}`;
+$('#bar').textContent=n?`View cart (${n}) ₹${t}`:'Order a shake';
+try{localStorage.setItem('ss107',JSON.stringify(cart))}catch(e){}
+}
+let tt;
+function add(id){cart[id]=(cart[id]||0)+1;render();const o=$('#toast');o.textContent='✓ Added '+P.find(p=>p.id===id).name;o.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>o.classList.remove('show'),1800)}
+function message(name,flat){
+const L=lines();
+return `Hello Shake Station 107! 🥤\n\nI would like to place an order.\n\nMY ORDER:\n\n${L.map((l,i)=>`${i+1}. ${l.name}\n   Quantity: ${l.q}\n   Price: ₹${l.price}\n   Subtotal: ₹${l.sub}`).join('\n\n')}\n\n⸻\n\nTotal Items: ${L.reduce((a,l)=>a+l.q,0)}\nOrder Total: ₹${L.reduce((a,l)=>a+l.sub,0)}\n\nCustomer Name: ${name}\nFlat Number: ${flat}\nDelivery Location: Sriram East 107\n\nPlease confirm my order.\n\nThank you!`}
+$('#grid').innerHTML=P.map(p=>`<article class="card" id="p-${p.id}" style="--c:${p.c}"><div class="photo">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:`<span><b>${p.name}</b><br>Photo coming soon</span>`}</div><h3>${p.name}</h3><p>${p.d}</p><div class="price"><span><strong>₹${p.price}</strong> · 300 ml</span><button class="gold" data-add="${p.id}">Add to Cart</button></div></article>`).join('');
+$('#moods').innerHTML=P.map(p=>`<button data-mood="${p.id}">${p.mood}</button>`).join('');
+const drawer=o=>$('#cart').classList.toggle('open',o);
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.add)add(d.add);
+if('open'in d){if(Object.keys(cart).length)drawer(true);else $('#shakes').scrollIntoView()}
+if(b.closest('nav')&&'open'in d)drawer(true);
+if(b.id==='close')drawer(false);
+if(b.id==='cont'){drawer(false);$('#shakes').scrollIntoView()}
+if(b.id==='clear'){cart={};render()}
+if(d.id){const q=+d.n?(cart[d.id]||0)+ +d.n:0;if(q>0)cart[d.id]=q;else delete cart[d.id];render()}
+if(d.mood){const p=P.find(x=>x.id===d.mood);$$('[data-mood]').forEach(x=>x.classList.toggle('sel',x===b));$$('.card').forEach(c=>c.classList.toggle('pick',c.id==='p-'+p.id));
+$('#rec').innerHTML=`<h3>You seem like a ${p.mood}!</h3><p>${p.name} is calling your name. ₹${p.price}</p><button class="gold" data-add="${p.id}">Add to Cart</button>`}
+});
+addEventListener('keydown',e=>e.key==='Escape'&&drawer(false));
+$('#buy').addEventListener('click',e=>{
+const n=$('#name').value.trim(),f=$('#flat').value.trim();
+const err=!lines().length?'Add a shake to your cart first.':!n?'Enter your name.':!f?'Enter your flat number.':!/^91[6-9]\d{9}$/.test(NUMBER)?'Ordering number is invalid.':'';
+$('#err').textContent=err;
+if(err){e.preventDefault();return}
+e.currentTarget.href=`https://wa.me/${NUMBER}?text=${encodeURIComponent(message(n,f))}`});
+$$('.chat').forEach(a=>{a.href=`https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi Shake Station 107! I want to know more about your shakes.')}`;a.target='_blank';a.rel='noopener noreferrer'});
+$$('.card').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.transform=`perspective(800px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`};c.onpointerleave=()=>c.style.transform=''});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;document.body.style.backgroundColor=e.target.dataset.bg;$('#gl').style.opacity=e.target.matches('.hero,.universe')?1:.25}),{rootMargin:'-50% 0px'});
+$$('[data-bg]').forEach(s=>io.observe(s));
+addEventListener('scroll',()=>$('nav').classList.toggle('on',scrollY>30),{passive:true});
+const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST';tick();setInterval(tick,10000);
+render();
 
+// 3D scene; the page works without it if WebGL is unavailable
+try{
+const small=innerWidth<700,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:!small});R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,60);C.position.z=12;
+S.add(new THREE.HemisphereLight('#fff1d6','#32150f',.9));
+const sun=new THREE.DirectionalLight('#ffd9a0',1);sun.position.set(4,6,6);S.add(sun);
+const rim=new THREE.PointLight('#c98542',2,30);rim.position.set(-5,1,2);S.add(rim);
+const M=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.45,...o});
+const mesh=(g,m,p,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
+const Cy=(a,b,h,open)=>new THREE.CylinderGeometry(a,b,h,48,1,open),Sp=r=>new THREE.SphereGeometry(r,20,14);
+const cup=new THREE.Group();S.add(cup);
+const milk=M('#6b3420',{roughness:.3}),dark=M('#2a0f08',{roughness:.15}),foam=M('#d9b38c',{roughness:.8});
+mesh(Cy(1.08,.79,2.7),milk,cup,0,-.1);
+mesh(Cy(1.18,.85,3.1,true),new THREE.MeshPhysicalMaterial({color:'#fff',transparent:true,opacity:.2,roughness:.03,clearcoat:1,side:2,depthWrite:false}),cup);
+mesh(Sp(1.1),foam,cup,0,1.3).scale.y=.45;
+[[1.17,.07,1.54],[.7,.06,1.68],[.3,.05,1.8]].forEach(([r,t,y])=>mesh(new THREE.TorusGeometry(r,t,10,48),dark,cup,0,y).rotation.x=Math.PI/2);
+for(let i=0;i<9;i++){const a=i*.7,d=mesh(Sp(.08),dark,cup,Math.sin(a)*1.13,1.35-(i%3)*.12,Math.cos(a)*1.13);d.scale.y=2+i%3}
+mesh(Cy(.09,.09,2.4),M('#e5b46b'),cup,.4,2.3).rotation.z=-.25;
+const water=M('#fff',{transparent:true,opacity:.55,roughness:0});
+for(let i=0;i<(small?50:110);i++){const a=Math.random()*6.28,y=Math.random()*2.6-1.45,r=.85+(y+1.55)/3.1*.33+.01;mesh(new THREE.SphereGeometry(.012+Math.random()*.025,6,6),water,cup,Math.sin(a)*r,y,Math.cos(a)*r)}
+const box=new THREE.BoxGeometry(.5,.5,.5),ball=Sp(.3),disc=Cy(.36,.36,.14),nut=new THREE.IcosahedronGeometry(.2,0);
+const make=[g=>mesh(box,milk,g),g=>{mesh(disc,dark,g,0,.1);mesh(disc,M('#fff9ef'),g).scale.set(.9,.7,.9);mesh(disc,dark,g,0,-.1)},g=>{mesh(ball,M('#4a2512'),g).scale.set(.7,1,.5);mesh(box,dark,g,0,0,.14).scale.set(.08,1,.1)},g=>{mesh(disc,M('#f1d77a'),g);mesh(disc,M('#fff1b8'),g).scale.set(.75,1.05,.75)},g=>mesh(ball,M('#a86a3c'),g).scale.set(.6,1.1,.4),g=>mesh(nut,M('#8faa4a'),g),g=>mesh(ball,M('#fff9ef',{roughness:.05}),g).scale.setScalar(.3)];
+const bits=[];
+for(let i=0;i<(small?16:36);i++){const g=new THREE.Group();make[i%make.length](g);g.userData={x:(Math.random()-.5)*(small?8:18),y:Math.random()*14,z:Math.random()*8-6,s:.3+Math.random()};S.add(g);bits.push(g)}
+const pts=new Float32Array((small?200:600)*3).map(()=>(Math.random()-.5)*24);
+const dust=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(pts,3)),new THREE.PointsMaterial({color:'#e5b46b',size:.04,transparent:true,opacity:.7}));S.add(dust);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};size();addEventListener('resize',size);
+const draw=ms=>{
+const t=still?0:ms/1000,s=scrollY/innerHeight,wide=innerWidth>700;
+cup.position.set(wide?2.8:0,(wide?0:1.7)+Math.sin(t)*.12+s*8,0);cup.scale.setScalar(wide?1.15:.72);
+cup.rotation.set(.12+my*.2,t*.15+mx*.8,.08);
+bits.forEach((b,i)=>{const u=b.userData;b.position.set(u.x+mx*(u.z+7)*.15,((u.y+t*.15*u.s+s*u.s*2)%14)-7,u.z);b.rotation.set(t*u.s*.4+i,t*.3+i,i)});
+dust.rotation.set(my*.1,t*.02+mx*.1+s*.05,0);
+C.position.x+=(mx*.6-C.position.x)*.05;R.render(S,C)};
+const loop=ms=>{if(!document.hidden)draw(ms);requestAnimationFrame(loop)};
+if(still){draw(0);addEventListener('scroll',()=>draw(0))}else requestAnimationFrame(loop);
+}catch(e){$('#gl').hidden=true;document.querySelector('.hero').style.background='radial-gradient(circle at 70% 40%,#c98542,#32150f 45%,transparent 75%)'}
+</script>
+</body>
+</html>
